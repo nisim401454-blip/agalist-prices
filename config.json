@@ -19,8 +19,6 @@
   "SUPER_YUDA",
   "FRESH_MARKET_AND_SUPER_DOSH",
   "ZOL_VEBEGADOL",
-  "MESHMAT_YOSEF_1",
-  "MESHMAT_YOSEF_2",
   "CITY_MARKET_SHOPS"
  ],
  "limit": null,
@@ -49,8 +47,6 @@
   "SUPER_YUDA": "סופר יודה",
   "FRESH_MARKET_AND_SUPER_DOSH": "פרש מרקט / סופר דוש",
   "ZOL_VEBEGADOL": "זול ובגדול",
-  "MESHMAT_YOSEF_1": "משנת יוסף",
-  "MESHMAT_YOSEF_2": "משנת יוסף (קיי טי)",
   "CITY_MARKET_SHOPS": "סיטי מרקט"
  }
 }
