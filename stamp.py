@@ -15,10 +15,12 @@ fresh_dates = [entry["date"] for entry in chains.values() if entry.get("state") 
 # the date most chains' files carry: the date of "these prices"
 prices_date = collections.Counter(fresh_dates).most_common(1)[0][0] if fresh_dates else None
 older = []
+older_than = (datetime.date.fromisoformat(prices_date) - datetime.timedelta(days=1)).isoformat() if prices_date else None
 for name, entry in chains.items():
     if entry.get("state") in ("missing", "expired"):
         older.append({"chain": name, "name": names.get(name, name), "date": entry.get("date"), "state": entry["state"], "shown": False})
-    elif entry.get("state") != "fresh" or (prices_date and entry.get("date") and entry["date"] < prices_date):
+    elif (prices_date and entry.get("date") and entry["date"] < older_than) or (entry.get("state") != "fresh" and not entry.get("date")):
+        # chains publish at different hours, so a file one day older than the rest is normal, not an alert
         older.append({"chain": name, "name": names.get(name, name), "date": entry.get("date"), "state": "stale", "shown": True})
 
 updated = {

@@ -39,8 +39,10 @@ if not reason and event == "schedule":
         published = datetime.datetime.strptime(status["published_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
         health = status.get("health") or {}
         today = datetime.datetime.now(IL).date()
-        if published.astimezone(IL).date() == today and health.get("ok") and health.get("complete"):
-            reason = "this week's prices were already published today"
+        sunday = today - datetime.timedelta(days=(today.weekday() + 1) % 7)  # this week's Sunday (Israel)
+        # a late backup attempt can start after midnight, so compare against the week, not the calendar day
+        if published.astimezone(IL).date() >= sunday and health.get("ok") and health.get("complete"):
+            reason = "this week's prices were already published"
     except (OSError, ValueError, KeyError):
         pass
 
